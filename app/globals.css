@@ -1,0 +1,28 @@
+:root {
+  color-scheme: dark;
+  font-family: "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: #050505;
+  min-height: 100%;
+}
+
+body {
+  font-family: "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
