@@ -1,0 +1,157 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  border-radius: 2rem;
+  background: rgba(18, 18, 18, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 1.5rem;
+  z-index: 20;
+  gap: 1.5rem;
+}
+
+.brandArea {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.logoGlow {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 30%, #ff8aee, #7f6dff 55%, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 10px 25px rgba(130, 114, 255, 0.45);
+}
+
+.brand {
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.linkList {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.linkList a {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.linkList a:hover {
+  color: #ffffff;
+}
+
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primaryCta {
+  background: linear-gradient(120deg, #5b7bff, #9f6bff 60%, #f15bff);
+  color: #0b0b0b;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(136, 110, 255, 0.4);
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+}
+
+.secondaryCta {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.secondaryCta:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.menuButton {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.menuButton span {
+  width: 18px;
+  height: 2px;
+  background: #fff;
+  border-radius: 999px;
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 960px) {
+  .wrapper {
+    padding: 0.9rem 1.25rem;
+  }
+
+  .linkList {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 0.85rem;
+    padding: 1rem 1.25rem;
+    background: rgba(14, 14, 14, 0.92);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    flex-direction: column;
+    gap: 0.75rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .linkList.open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+
+  .ctaGroup {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
