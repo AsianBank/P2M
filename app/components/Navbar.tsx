@@ -6,8 +6,7 @@ import styles from "./Navbar.module.css";
 const links = [
   { label: "Features", href: "#features" },
   { label: "Stories", href: "#stories" },
-  { label: "Community", href: "#community" },
-  { label: "API", href: "#api" }
+  { label: "Community", href: "#community" }
 ];
 
 export function Navbar() {
@@ -17,7 +16,7 @@ export function Navbar() {
     <header className={styles.wrapper}>
       <div className={styles.brandArea}>
         <span className={styles.logoGlow} />
-        <span className={styles.brand}>P2M Connect</span>
+        <span className={styles.brand}>Nebula Connect</span>
       </div>
       <nav className={styles.nav}>
         <button

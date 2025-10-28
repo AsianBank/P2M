@@ -11,10 +11,10 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brandBlock}>
-          <span className={styles.logo}>P2M Connect</span>
+          <span className={styles.logo}>Nebula Connect</span>
           <p>
-            A refined space for spontaneous conversations. Match instantly, explore curated rooms,
-            and build connections that feel as smooth as the interface.
+            Crafted for night owls who thrive on spontaneous conversations. Connect, explore,
+            and find your next story in the galaxy.
           </p>
         </div>
         <div className={styles.linksGrid}>
@@ -33,7 +33,7 @@ export function Footer() {
         </div>
       </div>
       <div className={styles.bottomBar}>
-        <span>© {new Date().getFullYear()} P2M Connect. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} Nebula Connect. All rights reserved.</span>
         <div className={styles.policyLinks}>
           <a href="#">Privacy</a>
           <a href="#">Terms</a>

@@ -4,27 +4,27 @@ import styles from "./page.module.css";
 
 const highlights = [
   {
-    title: "Instant Pairing",
-    description: "Tap in, get matched, and start a private conversation with a fellow explorer in seconds."
+    title: "Instant Rooms",
+    description: "Jump into curated spaces that match your vibe and meet new voices with one tap."
   },
   {
-    title: "Curated Rooms",
-    description: "Browse moody lounges and themed spaces designed to keep conversations flowing."
+    title: "Visual Moments",
+    description: "Share mood boards, reels, and snapshots while you chat—like DMs but cinematic."
   },
   {
-    title: "Crafted in Dark Mode",
-    description: "OLED-friendly gradients and glassy surfaces tuned for late-night connections."
+    title: "Night Mode Crafted",
+    description: "OLED-friendly interface with diffused lighting and depth for late-night scrolls."
   }
 ];
 
 const stories = [
   {
     quote:
-      "We matched randomly on P2M Connect and still host nightly check-ins. The vibe feels premium without the friction.",
+      "We met in a synthwave listening room and now co-host weekly midnight sessions—Nebula keeps it effortless.",
     author: "Kai & Rowan"
   },
   {
-    quote: "It captures Instagram’s familiarity with Apple-level polish. Jumping between rooms is effortless.",
+    quote: "It feels like Instagram’s best bits fused with the calm elegance of Apple’s design language.",
     author: "Em"
   }
 ];
@@ -38,10 +38,10 @@ export default function HomePage() {
         <section className={styles.hero}>
           <div className={styles.heroContent}>
             <span className={styles.badge}>Dark social, reimagined</span>
-            <h1>Meet P2M Connect, your elevated stranger chat.</h1>
+            <h1>The stranger chat built for nightfall creators.</h1>
             <p>
-              Claim your alias, explore immersive rooms, and glide from text to face-time without fuss. Designed
-              for connection seekers who want spontaneity wrapped in a premium finish.
+              Claim your alias, explore immersive rooms, and move from text to video seamlessly. Designed for
+              connection seekers who crave both spontaneity and aesthetic calm.
             </p>
             <div className={styles.actions} id="join">
               <a className={styles.primaryAction} href="#join-random">
@@ -77,7 +77,7 @@ export default function HomePage() {
                     {[...Array(6)].map((_, index) => (
                       <div key={index} className={styles.screenTile}>
                         <div className={styles.avatarGlow} />
-                        <span>@p2m{index + 1}</span>
+                        <span>@night{index + 1}</span>
                       </div>
                     ))}
                   </div>
@@ -117,8 +117,8 @@ export default function HomePage() {
           <div className={styles.communityCopy}>
             <h2>Join a community that feels intimate yet infinite.</h2>
             <p>
-              Follow creators, save ambient rooms, and keep your midnight crew synced across devices. P2M
-              Connect blends algorithmic serendipity with control, so you choose who enters your orbit.
+              Follow creators, save ambient rooms, and keep your midnight crew synced across devices. Nebula
+              Connect pairs algorithmic serendipity with control, so you choose who enters your orbit.
             </p>
             <div className={styles.downloadActions} id="app">
               <a href="#" className={styles.storeButton}>
@@ -144,36 +144,6 @@ export default function HomePage() {
               <h4>Moments Feed</h4>
               <p>Swipe through real-time captures from co-created sessions around the globe.</p>
             </div>
-          </div>
-        </section>
-
-        <section className={styles.developerPanel} id="api">
-          <div className={styles.developerHeader}>
-            <h2>Backend ready for spontaneous talks.</h2>
-            <p>
-              Use the built-in API to match visitors with a random partner and keep conversations flowing in
-              real time. Perfect for prototyping or powering a production chat experience.
-            </p>
-          </div>
-          <div className={styles.endpointGrid}>
-            <article>
-              <h3>Request a match</h3>
-              <p>POST <code>/api/random</code> with a username to join the live queue and get a ticket ID.</p>
-              <pre>
-                <code>{'{ "username": "aria" }'}</code>
-              </pre>
-            </article>
-            <article>
-              <h3>Poll for a partner</h3>
-              <p>GET <code>/api/random?ticketId=...</code> to retrieve your room assignment when a partner is found.</p>
-            </article>
-            <article>
-              <h3>Send a message</h3>
-              <p>
-                POST <code>/api/chat/ROOM_ID</code> with <code>sender</code> and <code>message</code> to keep the
-                dialogue alive.
-              </p>
-            </article>
           </div>
         </section>
       </main>

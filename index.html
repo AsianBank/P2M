@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stranger Chat Lounge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1e1a4f, #1e5781);
+            --accent: #ffb900;
+            --accent-dark: #e07b00;
+            --card-bg: rgba(17, 20, 40, 0.85);
+            --text-primary: #f5f7ff;
+            --text-secondary: #c9cdea;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 30px 70px rgba(5, 9, 38, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"%3E%3Cfilter id="n" x="0" y="0" width="100%25" height="100%25"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="5" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23n)" opacity="0.08"/%3E%3C/svg%3E');
+            opacity: 0.15;
+            mix-blend-mode: screen;
+        }
+
+        main {
+            width: min(960px, 100%);
+            position: relative;
+        }
+
+        .shell {
+            position: relative;
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: clamp(2.5rem, 5vw, 4.5rem);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+            overflow: hidden;
+        }
+
+        .shell::after,
+        .shell::before {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(0);
+            opacity: 0.35;
+        }
+
+        .shell::before {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.18), rgba(30, 26, 79, 0));
+            top: -120px;
+            right: -120px;
+        }
+
+        .shell::after {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(255, 185, 0, 0.45), rgba(30, 26, 79, 0));
+            bottom: -100px;
+            left: -100px;
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: clamp(2.5rem, 4vw, 4rem);
+        }
+
+        header span.badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            width: fit-content;
+        }
+
+        h1 {
+            font-size: clamp(2.75rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            max-width: 540px;
+            line-height: 1.6;
+        }
+
+        .cta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: clamp(1.5rem, 3vw, 2rem);
+            align-items: center;
+        }
+
+        .username-card {
+            background: rgba(10, 13, 30, 0.85);
+            border-radius: 18px;
+            padding: 1.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.02em;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1 1 180px;
+            padding: 0.9rem 1rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: rgba(255, 185, 0, 0.75);
+            box-shadow: 0 0 0 4px rgba(255, 185, 0, 0.15);
+        }
+
+        .spark-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            border-radius: 14px;
+            padding: 0.95rem 1.4rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            text-decoration: none;
+        }
+
+        .spark-button.primary {
+            background: var(--accent);
+            color: #1b1f3b;
+            box-shadow: 0 18px 30px rgba(255, 185, 0, 0.35);
+        }
+
+        .spark-button.primary:hover {
+            transform: translateY(-2px);
+            background: var(--accent-dark);
+        }
+
+        .spark-button.secondary {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .spark-button.secondary:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .cta-copy {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat h3 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat p {
+            margin-top: 0.3rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            margin-top: clamp(2.5rem, 6vw, 4rem);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+
+        footer nav {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        footer a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        @media (max-width: 768px) {
+            .shell {
+                padding: 2.5rem 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise" aria-hidden="true"></div>
+    <main>
+        <section class="shell">
+            <header>
+                <span class="badge">Instant Stranger Chats</span>
+                <h1>Drop into the Stranger Lounge &amp; meet someone new in seconds.</h1>
+                <p class="subtitle">
+                    Pick a username, hit connect, and start real-time conversations with curious strangers
+                    across the globe. Jump into random chats or join themed rooms tailor-made for meaningful talks.
+                </p>
+            </header>
+
+            <div class="cta-grid">
+                <div class="username-card">
+                    <label for="username">Choose your username</label>
+                    <div class="input-group">
+                        <input id="username" type="text" name="username" placeholder="e.g. cosmic-traveler" aria-label="Username" />
+                        <button class="spark-button primary" type="button">Save username</button>
+                    </div>
+                    <small style="color: var(--text-secondary);">Your username lets others know who you are while keeping your identity safe.</small>
+                </div>
+
+                <div class="cta-copy">
+                    <div>
+                        <h2 style="font-size: 1.65rem; font-weight: 600; margin-bottom: 0.8rem;">Choose your vibe</h2>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">
+                            Decide how you want to connect today. Go in blind and meet a random partner instantly
+                            or hop into curated rooms where the conversation starts with a shared interest.
+                        </p>
+                    </div>
+                    <div style="display: grid; gap: 0.8rem;">
+                        <a class="spark-button primary" href="#" role="button">Join Random Chat</a>
+                        <a class="spark-button secondary" href="#" role="button">Browse Chat Rooms</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-grid" aria-label="Community Highlights">
+                <div class="stat">
+                    <h3>12k+</h3>
+                    <p>Daily matches worldwide</p>
+                </div>
+                <div class="stat">
+                    <h3>320</h3>
+                    <p>Curated interest rooms live now</p>
+                </div>
+                <div class="stat">
+                    <h3>98%</h3>
+                    <p>Of users rate their conversations positively</p>
+                </div>
+            </div>
+
+            <footer>
+                <span>© 2024 Stranger Lounge. Stay curious &amp; kind.</span>
+                <nav>
+                    <a href="#">Community Guidelines</a>
+                    <a href="#">Safety Tips</a>
+                    <a href="#">Support</a>
+                </nav>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>

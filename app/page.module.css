@@ -407,70 +407,6 @@
   font-size: 1rem;
 }
 
-.developerPanel {
-  margin-top: 6rem;
-  background: linear-gradient(160deg, rgba(18, 18, 22, 0.85), rgba(5, 5, 7, 0.92));
-  border-radius: 1.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 3rem;
-  display: grid;
-  gap: 2.5rem;
-  box-shadow: 0 30px 80px rgba(4, 4, 8, 0.5);
-}
-
-.developerHeader {
-  max-width: 520px;
-  display: grid;
-  gap: 1rem;
-}
-
-.developerHeader h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-}
-
-.developerHeader p {
-  color: rgba(226, 228, 236, 0.7);
-  line-height: 1.7;
-}
-
-.endpointGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
-}
-
-.endpointGrid article {
-  background: rgba(8, 8, 10, 0.75);
-  border-radius: 1.4rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 1.75rem;
-  display: grid;
-  gap: 1rem;
-}
-
-.endpointGrid h3 {
-  font-size: 1.1rem;
-}
-
-.endpointGrid p {
-  color: rgba(214, 216, 226, 0.7);
-  line-height: 1.6;
-}
-
-.endpointGrid pre {
-  background: rgba(0, 0, 0, 0.4);
-  border-radius: 1rem;
-  padding: 1rem;
-  font-size: 0.85rem;
-  overflow-x: auto;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.endpointGrid code {
-  color: rgba(196, 201, 255, 0.95);
-  font-family: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-}
-
 @media (max-width: 720px) {
   .page {
     padding: 1rem 1rem 0;
@@ -482,9 +418,5 @@
 
   .mockupFrame {
     padding: 1.25rem;
-  }
-
-  .developerPanel {
-    padding: 2rem;
   }
 }

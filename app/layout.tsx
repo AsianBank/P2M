@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "P2M Connect | Stranger Chat",
-  description:
-    "Drop into spontaneous conversations with a dark, polished experience that mirrors the best of social and Apple aesthetics."
+  title: "Nebula Connect | Stranger Chat",
+  description: "Join spontaneous conversations with a dark, polished experience inspired by modern social apps."
 };
 
 export default function RootLayout({
